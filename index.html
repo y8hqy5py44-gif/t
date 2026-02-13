@@ -1,0 +1,228 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>\
+    <style>\
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');\
+\
+        :root \{\
+            /* Updated with your new image link */\
+            --bg-photo: url('https://i.postimg.cc/CnnkZ2ts/IMG-20240214-WA0010.jpg');\
+            --primary: #ff4d6d;\
+        \}\
+\
+        body \{ \
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; \
+            font-family: 'Quicksand', sans-serif; overflow: hidden; background: #000;\
+        \}\
+\
+        .bg-overlay \{\
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;\
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--bg-photo);\
+            background-size: cover; background-position: center; z-index: -1;\
+        \}\
+\
+        .card \{ \
+            background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(18px);\
+            width: 380px; max-height: 85vh; padding: 30px; border-radius: 35px;\
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5); text-align: center;\
+            border: 1px solid rgba(255, 255, 255, 0.2); color: white;\
+            display: flex; flex-direction: column; justify-content: center; position: relative;\
+            overflow-y: auto;\
+        \}\
+\
+        h1 \{ font-family: 'Dancing Script', cursive; font-size: 34px; margin: 10px 0; \}\
+        .btn \{ \
+            background: var(--primary); color: white; border: none; padding: 14px;\
+            margin: 8px 0; border-radius: 12px; font-size: 16px; font-weight: 700;\
+            cursor: pointer; transition: 0.3s; width: 100%;\
+        \}\
+        .btn:hover \{ background: #ff758f; transform: scale(1.03); \}\
+\
+        .hidden \{ display: none; \}\
+        .q-label \{ font-size: 14px; text-align: left; display: block; margin-top: 15px; color: #ffccd5; font-weight: 600; \}\
+        \
+        textarea \{ \
+            width: 100%; height: 60px; border-radius: 12px; border: none; \
+            padding: 10px; margin-top: 5px; font-family: 'Dancing Script', cursive; \
+            font-size: 20px; box-sizing: border-box; background: rgba(255,255,255,0.95); color: #333; resize: none;\
+        \}\
+\
+        .meter-container \{ width: 100%; background: rgba(255,255,255,0.2); height: 20px; border-radius: 10px; margin: 20px 0; overflow: hidden; \}\
+        #meter-fill \{ width: 0%; height: 100%; background: var(--primary); transition: width 0.5s; \}\
+\
+        .y3s-container \{ display: flex; justify-content: center; gap: 10px; margin: 20px 0; \}\
+        .input-box \{\
+            width: 60px; height: 80px; background: white; border: 3px solid var(--primary);\
+            border-radius: 12px; font-size: 35px; text-align: center; font-weight: bold; color: var(--primary); outline: none; transition: 0.6s;\
+        \}\
+        .flipped \{ transform: rotateX(360deg); background: var(--primary) !important; color: white !important; \}\
+\
+        .memory-grid \{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; \}\
+        .memory-card \{ background: white; height: 60px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; color: transparent; transition: 0.3s; \}\
+        .memory-card.revealed \{ color: var(--primary); \}\
+\
+        .final-summary \{ background: rgba(0,0,0,0.4); padding: 15px; border-radius: 15px; margin-top: 15px; text-align: left; border-left: 4px solid var(--primary); \}\
+        .summary-text \{ font-family: 'Dancing Script', cursive; font-size: 20px; color: #ffccd5; display: block; margin-top: 5px; \}\
+    </style>\
+</head>\
+<body>\
+\
+<div class="bg-overlay"></div>\
+\
+<div class="card">\
+    <div id="s0">\
+        <h1>Welcome, My MALIKNNNN!! \uc0\u10084 \u65039 </h1>\
+        <p>Pass the levels to unlock your Valentine's surprise.</p>\
+        <button class="btn" onclick="go(1)">Start Quiz</button>\
+    </div>\
+\
+    <div id="s1" class="hidden">\
+        <p>Level 1: What do you like about me??</p>\
+        <button class="btn" onclick="go(2)">My Care</button>\
+        <button class="btn" onclick="go(2)">My Talks</button>\
+        <button class="btn" onclick="go(2)">My Love</button>\
+        <button class="btn" onclick="go(2)">My Style</button>\
+    </div>\
+\
+    <div id="s2" class="hidden">\
+        <p>Level 2: Charge the Love Meter!</p>\
+        <div class="meter-container"><div id="meter-fill"></div></div>\
+        <button class="btn" onclick="fillMeter()">TAP TAP TAP!</button>\
+    </div>\
+\
+    <div id="s3" class="hidden">\
+        <p>Level 3: What I love most about...</p>\
+        <button class="btn" onclick="winAvika()">AVIKAA</button>\
+        <button class="btn" onclick="alert('Wrong! \uc0\u10060 ')">Virat Kohli</button>\
+        <button class="btn" onclick="alert('Try again! \uc0\u10060 ')">Vedant</button>\
+    </div>\
+\
+    <div id="s4" class="hidden">\
+        <p>Level 4: Find the Heart \uc0\u10084 \u65039 </p>\
+        <div class="memory-grid" id="memory-grid">\
+            <div class="memory-card" onclick="checkMemory(this)">\uc0\u55356 \u57144 </div>\
+            <div class="memory-card" onclick="checkMemory(this, true)">\uc0\u10084 \u65039 </div>\
+            <div class="memory-card" onclick="checkMemory(this)">\uc0\u11088 </div>\
+            <div class="memory-card" onclick="checkMemory(this)">\uc0\u55357 \u56369 </div>\
+            <div class="memory-card" onclick="checkMemory(this)">\uc0\u55356 \u57217 </div>\
+            <div class="memory-card" onclick="checkMemory(this)">\uc0\u55356 \u57190 </div>\
+        </div>\
+    </div>\
+\
+    <div id="s5" class="hidden">\
+        <h1>Level 5: Deep Feelings</h1>\
+        <label class="q-label">What do you love most about me?</label>\
+        <textarea id="ans-love-me" placeholder="Tell me..."></textarea>\
+        \
+        <label class="q-label">Why am I the only one for you?</label>\
+        <textarea id="ans-only" placeholder="Because..."></textarea>\
+\
+        <button class="btn" onclick="saveAndGo(6)">Unlock Final Code</button>\
+    </div>\
+\
+    <div id="s6" class="hidden">\
+        <p>Enter the Secret Code:</p>\
+        <div class="y3s-container">\
+            <input type="text" id="box1" class="input-box" maxlength="1">\
+            <input type="text" id="box2" class="input-box" maxlength="1">\
+            <input type="text" id="box3" class="input-box" maxlength="1">\
+        </div>\
+        <p style="font-size: 11px; opacity: 0.8;">Hint: [25th Letter of alphabet] | [Words in "I love you"] | [19th Letter of alphabet]</p>\
+        <button class="btn" onclick="checkUnlock()">VERIFY</button>\
+    </div>\
+\
+    <div id="s7" class="hidden">\
+        <h1 style="font-size: 50px;">YES!</h1>\
+        <p>Will you be my Valentine?</p>\
+        <div style="display:flex; gap:10px;">\
+            <button class="btn" onclick="finalCelebrate()" style="flex:1">YES!</button>\
+            <button class="btn" id="no-btn" onmouseover="moveNo()" style="flex:1">No</button>\
+        </div>\
+    </div>\
+\
+    <div id="s8" class="hidden">\
+        <h1>Winner Winner! \uc0\u55356 \u57286 </h1>\
+        <div class="final-summary">\
+            <strong>What you love most:</strong>\
+            <span id="display-love-me" class="summary-text"></span>\
+        </div>\
+        <div class="final-summary">\
+            <strong>Why I'm yours:</strong>\
+            <span id="display-only" class="summary-text"></span>\
+        </div>\
+        <p style="margin-top: 20px; font-family: 'Dancing Script'; font-size: 26px;">I Love You TIRA-MISUUUUUU!!!! \uc0\u10084 \u65039 </p>\
+    </div>\
+</div>\
+\
+<script>\
+    function go(s) \{\
+        document.querySelectorAll('.card > div').forEach(div => div.classList.add('hidden'));\
+        document.getElementById('s' + s).classList.remove('hidden');\
+    \}\
+\
+    let meterVal = 0;\
+    function fillMeter() \{\
+        meterVal += 10;\
+        document.getElementById('meter-fill').style.width = meterVal + '%';\
+        if (meterVal >= 100) setTimeout(() => go(3), 500);\
+    \}\
+\
+    function winAvika() \{\
+        confetti(\{ particleCount: 100, spread: 70 \});\
+        setTimeout(() => go(4), 1500);\
+    \}\
+\
+    function checkMemory(el, isHeart) \{\
+        el.classList.add('revealed');\
+        if (isHeart) \{\
+            confetti(\{ particleCount: 50 \});\
+            setTimeout(() => go(5), 1000);\
+        \} else \{\
+            setTimeout(() => el.classList.remove('revealed'), 500);\
+        \}\
+    \}\
+\
+    function saveAndGo(s) \{\
+        const loveMe = document.getElementById('ans-love-me').value;\
+        const onlyMe = document.getElementById('ans-only').value;\
+        document.getElementById('display-love-me').innerText = loveMe || "Everything.";\
+        document.getElementById('display-only').innerText = onlyMe || "You're my soulmate.";\
+        go(s);\
+    \}\
+\
+    function checkUnlock() \{\
+        const v1 = document.getElementById('box1').value.toUpperCase();\
+        const v2 = document.getElementById('box2').value;\
+        const v3 = document.getElementById('box3').value.toUpperCase();\
+        if (v1 === 'Y' && v2 === '3' && v3 === 'S') \{\
+            const b2 = document.getElementById('box2');\
+            b2.classList.add('flipped');\
+            setTimeout(() => \{ b2.value = 'E'; \}, 300);\
+            setTimeout(() => go(7), 1200);\
+        \} else \{ alert("Try again, babe! \uc0\u10084 \u65039 "); \}\
+    \}\
+\
+    function moveNo() \{\
+        const btn = document.getElementById('no-btn');\
+        btn.style.position = 'absolute';\
+        btn.style.left = Math.random() * 150 + 'px';\
+        btn.style.top = Math.random() * 150 + 'px';\
+    \}\
+\
+    function finalCelebrate() \{\
+        confetti(\{ particleCount: 400, spread: 150 \});\
+        go(8);\
+    \}\
+</script>\
+</body>\
+</html>}
